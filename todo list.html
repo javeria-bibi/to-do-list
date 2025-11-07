@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My To-Do List</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Sacramento&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f6e9ff, #e9d8ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 370px;
+            padding: 28px 25px;
+            border-radius: 16px;
+            border: 2px solid #e4c9ff;
+            box-shadow: 0 0 20px rgba(189, 141, 255, 0.3);
+            transition: 0.3s ease-in-out;
+        }
+
+        .container:hover {
+            transform: scale(1.01);
+            box-shadow: 0 0 26px rgba(166, 112, 255, 0.45);
+        }
+
+        h2 {
+            margin: 0 0 15px 0;
+            text-align: center;
+            font-family: 'Sacramento', cursive;
+            font-size: 34px;
+            color: #8b51c6;
+            letter-spacing: 1px;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1.8px solid #cfaefc;
+            outline: none;
+            background: #faf5ff;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #a772ff;
+            background: #f3e8ff;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #b07bff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #a35bff;
+            transform: scale(1.05);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 14px;
+        }
+
+        li {
+            background: #f7efff;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 15px;
+            border: 1.5px solid #d9b8ff;
+            transition: 0.25s ease;
+        }
+
+        li:hover {
+            background: #f2e4ff;
+            transform: scale(1.01);
+        }
+
+        li.completed {
+            text-decoration: line-through;
+            background: #e8d9ff;
+            border-color: #b088ff;
+            color: #6c3aa8;
+        }
+
+        .delete-btn {
+            background: #b65cff;
+            color: white;
+            border: none;
+            padding: 6px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #9e3bff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>My To-Do List </h2>
+
+        <div class="input-box">
+            <input type="text" id="taskInput" placeholder="Add a new task..." />
+            <button onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        const input = document.getElementById("taskInput");
+        const taskList = document.getElementById("taskList");
+
+        function addTask() {
+            const task = input.value.trim();
+            if (task === "") return;
+
+            const li = document.createElement("li");
+            li.textContent = task;
+
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "✕";
+            delBtn.className = "delete-btn";
+
+            delBtn.onclick = () => li.remove();
+            li.onclick = (e) => {
+                if (e.target !== delBtn) li.classList.toggle("completed");
+            };
+
+            li.appendChild(delBtn);
+            taskList.appendChild(li);
+            input.value = "";
+        }
+
+        input.addEventListener("keypress", function (e) {
+            if (e.key === "Enter") addTask();
+        });
+    </script>
+</body>
+
+</html>
